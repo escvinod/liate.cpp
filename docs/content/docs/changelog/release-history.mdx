@@ -4,6 +4,17 @@ description: "Changelog and version milestones for Liate (by escvinod)"
 icon: "history"
 ---
 
+## v0.6.0 (Dec 18, 2026) - C++23 Engine (`liate.cpp`) + Rust Core · Runtime for Object-Oriented Agents
+
+* **Major Shift to C++23 (`liate.cpp`) + Rust Core:** Rebuilt the primary runtime across all 5 L·I·A·T·E layers (`include/liate/`, `src/{llm,integration,agent,tools,environment,runtime,cli,core}`) in native C++23, backed by Rust crates (`rust/aum`, `rust/om`, `rust/mcp`, `rust/ffi`, `rust/bindings-wasm`) over C ABI (`liate.dll` / `liate_cpp`).
+* **Positioning & Brand Alignment (`liate.dev`, `escvinod/liate`):** Updated runtime, CLI, SDKs, installers (`install.sh`, `install.ps1`, `Dockerfile`), skills, and docs to **Runtime for Object-Oriented Agents** (`A Class is an Agent`).
+* **Clean `liate.cpp` Root + Language SDKs (`sdk/`):** Organized the root as a C++23 + Rust workspace with TypeScript (`sdk/liate-ts`) and Python (`sdk/liate-py`) SDKs wired to the native C++23 engine (`bun:ffi` and `ctypes` bridges).
+* **Cross-Platform Rust HTTP & MCP Transport (`rust/mcp`):** Powered by the official Rust MCP SDK (`rmcp`) and `reqwest` + `native-tls` with UDP DNS fallback (`liate_http_execute`), supporting OpenRouter, Sarvam, Cloudflare Workers AI, Neon AI Gateway, and any OpenAI-compatible/Anthropic/Gemini provider.
+* **Orchestration, Memory & Checkpoints in C++23:** Native C++23 implementations for `ReactLoop`, `DAG` scheduler, `MultiAgent` teams, `CheckpointStore`, Layer `[E]` sandbox & redaction, and `liate-cpp-bench` (`benchmark/benchmark_cpp.cpp`).
+* **Synchronized `v0.6.0` Across All Targets:** Unified `CMakeLists.txt`, `Cargo.toml`, C++ CLI/server/C-API, Rust HTTP User-Agent, TypeScript SDK, Python SDK, `liate.schema.json`, `SKILL.md`, and Mintlify docs under `scripts/bump.mjs`.
+
+---
+
 ## v0.5.1 (Dec 6, 2026) - Open Source OOP Runtime Positioning & Naming Alignment
 
 * **Open Source OOP Runtime Positioning:** Updated package metadata, npm/PyPI READMEs, CLI banner, installers, `llms.txt`, `SKILL.md`, and Mintlify docs around **Open Source OOP Runtime for AI Agents** (`A Class is an Agent`), highlighting embeddable TypeScript/Python SDKs, standalone compiled CLI executables, HTTP/SSE/A2A serving, and Edge WASM.
